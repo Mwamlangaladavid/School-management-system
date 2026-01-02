@@ -1,0 +1,45 @@
+{% extends 'parent_template/base_template.html' %}
+{% block page_title %}
+Parent Dashboard
+{% endblock page_title %}
+{% block main_content %}
+<div class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Student Information</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Welcome {{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}'s Parent</h4>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for attendance in attendance_reports %}
+                                <tr>
+                                    <td>{{ attendance.attendance_id.attendance_date }}</td>
+                                    <td>
+                                        {% if attendance.status %}
+                                            <span class="badge badge-success">Present</span>
+                                        {% else %}
+                                            <span class="badge badge-danger">Absent</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main_content %}
